@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voxelith: your fab, rebuilt in voxels</title>
+<meta name="description" content="Voxelith replays a semiconductor or MEMS fabrication flow step by step and builds the 3D device you would get, dopants included. A virtual fab for university and startup labs.">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta property="og:title" content="Voxelith: your fab, rebuilt in voxels">
+<meta property="og:description" content="A virtual fab for university and startup labs: deposition, lithography, etching, implant and anneal on a voxel model.">
+<meta property="og:image" content="https://voxelith.app/assets/hero-poster.jpg">
+<meta property="og:url" content="https://voxelith.app/">
+<meta name="theme-color" content="#12161C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Michroma&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#12161C}
+a{color:#7CC8FF}a:hover{color:#B5E1FF}
+</style>
+</head>
+<body>
+<div id="app">
+<div id="top" style="background: #12161C; color: #F4F5F7; font-family: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif; font-size: 18px; line-height: 1.6; -webkit-font-smoothing: antialiased">
+
+<header style="border-bottom: 1px solid #1E2738">
+<div style="max-width: 1200px; margin: 0 auto; padding: 20px clamp(20px, 5vw, 56px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px">
+<a href="#top" style="display: block; line-height: 0">
+<img src="assets/voxelith-c3-lockup-reversed.svg" alt="Voxelith" style="height: 36px; width: auto; display: block">
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; font-size: 15px">
+<a href="#process" style="color: #C9D1DE; text-decoration: none">Process</a>
+<a href="#doping" style="color: #C9D1DE; text-decoration: none">Doping</a>
+<a href="#physics" style="color: #C9D1DE; text-decoration: none">Physics</a>
+<a href="#labs" style="color: #C9D1DE; text-decoration: none">For labs</a>
+<a href="#pilot" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 8px; background: #F7B54A; color: #12161C; font-weight: 600; text-decoration: none">Join the pilot</a>
+</nav>
+</div>
+</header>
+
+<section aria-labelledby="hero-title" style="background-color: #12161C; background-image: repeating-linear-gradient(30deg, rgba(124, 200, 255, 0.045) 0 1px, transparent 1px 44px), repeating-linear-gradient(150deg, rgba(124, 200, 255, 0.045) 0 1px, transparent 1px 44px)">
+<div style="max-width: 1200px; margin: 0 auto; padding: clamp(56px, 8vw, 104px) clamp(20px, 5vw, 56px) clamp(64px, 9vw, 120px); display: flex; flex-wrap: wrap; align-items: center; gap: 48px 56px">
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<p style="margin: 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #F7B54A">Virtual fab for university and startup labs</p>
+<h1 id="hero-title" style="margin: 0; font-family: 'Michroma', 'Eurostile', 'Segoe UI', sans-serif; font-weight: 400; font-size: clamp(2rem, 4.1vw, 3.5rem); line-height: 1.18; letter-spacing: -0.01em; text-wrap: balance">Your fab, rebuilt in voxels.</h1>
+<p style="margin: 0; max-width: 34em; font-size: clamp(17px, 1.4vw, 19px); color: #B4BDCB; text-wrap: pretty">Voxelith replays a fabrication flow (deposition, lithography, etching, implant and anneal) step by step and builds the 3D device you would get, dopants included. Load your own lab's tools and recipes, and students and engineers can try a process before they book cleanroom time.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<a href="#pilot" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 8px; background: #F7B54A; color: #12161C; font-weight: 600; font-size: 17px; text-decoration: none">Become a pilot lab</a>
+<a href="#process" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 8px; border: 1px solid #3A4763; color: #F4F5F7; font-weight: 500; font-size: 17px; text-decoration: none">Step through a build</a>
+</div>
+</div>
+<div style="flex: 1 1 440px; min-width: 0; max-width: 580px; margin: 0 auto; width: 100%">
+<div style="position: relative; border: 1px solid #232C40; border-radius: 16px; overflow: hidden; background: #0E1117; box-shadow: 0 0 0 1px rgba(94, 242, 255, 0.06), 0 30px 80px -30px rgba(56, 182, 255, 0.35)">
+<video src="assets/voxelith-process-build.mp4" poster="assets/hero-poster.jpg" ref="{{ heroRef }}" preload="auto" aria-label="Animation: a voxel model is built layer by layer, deposited, patterned, etched, implanted and annealed, then its front corner is cut away to show the doped regions inside" style="display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; background: #0E1117"></video>
+<button type="button" onClick="{{ toggleHero }}" aria-label="{{ heroAria }}" style="position: absolute; left: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 8px; border: 1px solid #2E3A55; background: rgba(13, 16, 21, 0.85); color: #E9EEF7; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer">
+<sc-if value="{{ heroPaused }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="currentColor"></path></svg></sc-if>
+<sc-if value="{{ heroPlaying }}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.5h3v11H3zM8 1.5h3v11H8z" fill="currentColor"></path></svg></sc-if>
+<span>{{ heroLabel }}</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+
+<section id="process" aria-labelledby="process-title" style="background: #0E1117; border-top: 1px solid #1E2738; border-bottom: 1px solid #1E2738">
+<div style="max-width: 1200px; margin: 0 auto; padding: clamp(72px, 9vw, 120px) clamp(20px, 5vw, 56px); display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 18px; max-width: 760px">
+<p style="margin: 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #F7B54A">The build</p>
+<h2 id="process-title" style="margin: 0; font-family: 'Michroma', 'Eurostile', 'Segoe UI', sans-serif; font-weight: 400; font-size: clamp(1.5rem, 2.8vw, 2.4rem); line-height: 1.25; text-wrap: balance">Every step, in the order your fab runs it.</h2>
+<p style="margin: 0; color: #B4BDCB; text-wrap: pretty">Voxelith simulates the flow, not just the final shape. Each deposition, exposure, etch and implant acts on the voxels the step before it left behind, so side effects carry through to the finished device. Pick a step to see the model at that point.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+<div role="group" aria-label="Process steps" style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<button type="button" onClick="{{ pick0 }}" aria-pressed="{{ pr0 }}" style="display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 2px 10px; align-items: baseline; width: 100%; text-align: left; padding: 14px 18px; border-radius: 10px; border: 1px solid {{ bd0 }}; background: {{ bg0 }}; color: #F4F5F7; cursor: pointer; font: inherit; transition: background 200ms ease, border-color 200ms ease">
+<span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.08em; color: #F7B54A">01</span>
+<span style="font-weight: 600; font-size: 17px">Substrate</span>
+<span style="grid-column: 2; font-size: 15px; line-height: 1.5; color: #A7B1C2">Start from a bare silicon wafer, built up voxel by voxel.</span>
+</button>
+<button type="button" onClick="{{ pick1 }}" aria-pressed="{{ pr1 }}" style="display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 2px 10px; align-items: baseline; width: 100%; text-align: left; padding: 14px 18px; border-radius: 10px; border: 1px solid {{ bd1 }}; background: {{ bg1 }}; color: #F4F5F7; cursor: pointer; font: inherit; transition: background 200ms ease, border-color 200ms ease">
+<span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.08em; color: #F7B54A">02</span>
+<span style="font-weight: 600; font-size: 17px">Deposit</span>
+<span style="grid-column: 2; font-size: 15px; line-height: 1.5; color: #A7B1C2">Grow a thin gate oxide, then lay down a polysilicon film.</span>
+</button>
+<button type="button" onClick="{{ pick2 }}" aria-pressed="{{ pr2 }}" style="display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 2px 10px; align-items: baseline; width: 100%; text-align: left; padding: 14px 18px; border-radius: 10px; border: 1px solid {{ bd2 }}; background: {{ bg2 }}; color: #F4F5F7; cursor: pointer; font: inherit; transition: background 200ms ease, border-color 200ms ease">
+<span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.08em; color: #F7B54A">03</span>
+<span style="font-weight: 600; font-size: 17px">Pattern</span>
+<span style="grid-column: 2; font-size: 15px; line-height: 1.5; color: #A7B1C2">Lithography prints resist lines where the gates will go.</span>
+</button>
+<button type="button" onClick="{{ pick3 }}" aria-pressed="{{ pr3 }}" style="display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 2px 10px; align-items: baseline; width: 100%; text-align: left; padding: 14px 18px; border-radius: 10px; border: 1px solid {{ bd3 }}; background: {{ bg3 }}; color: #F4F5F7; cursor: pointer; font: inherit; transition: background 200ms ease, border-color 200ms ease">
+<span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.08em; color: #F7B54A">04</span>
+<span style="font-weight: 600; font-size: 17px">Etch</span>
+<span style="grid-column: 2; font-size: 15px; line-height: 1.5; color: #A7B1C2">Everything the resist doesn't protect is etched away, leaving a tapered foot.</span>
+</button>
+<button type="button" onClick="{{ pick4 }}" aria-pressed="{{ pr4 }}" style="display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 2px 10px; align-items: baseline; width: 100%; text-align: left; padding: 14px 18px; border-radius: 10px; border: 1px solid {{ bd4 }}; background: {{ bg4 }}; color: #F4F5F7; cursor: pointer; font: inherit; transition: background 200ms ease, border-color 200ms ease">
+<span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.08em; color: #F7B54A">05</span>
+<span style="font-weight: 600; font-size: 17px">Implant + anneal</span>
+<span style="grid-column: 2; font-size: 15px; line-height: 1.5; color: #A7B1C2">Strip the resist, implant, then anneal. The dopant spreads in under the gate edges.</span>
+</button>
+<button type="button" onClick="{{ pick5 }}" aria-pressed="{{ pr5 }}" style="display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 2px 10px; align-items: baseline; width: 100%; text-align: left; padding: 14px 18px; border-radius: 10px; border: 1px solid {{ bd5 }}; background: {{ bg5 }}; color: #F4F5F7; cursor: pointer; font: inherit; transition: background 200ms ease, border-color 200ms ease">
+<span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.08em; color: #F7B54A">06</span>
+<span style="font-weight: 600; font-size: 17px">Inspect</span>
+<span style="grid-column: 2; font-size: 15px; line-height: 1.5; color: #A7B1C2">Cut the model open and check what you actually built.</span>
+</button>
+</div>
+<div style="flex: 1.35 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="border: 1px solid #232C40; border-radius: 16px; padding: clamp(16px, 3vw, 36px); background: radial-gradient(closest-side at 50% 55%, rgba(56, 182, 255, 0.14), rgba(56, 182, 255, 0) 100%), #12161C">
+<div style="position: relative; width: 100%; aspect-ratio: 566 / 552">
+<img src="assets/process-1-substrate.svg" alt="Step 1: a plain block of silicon voxels" aria-hidden="{{ hid0 }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: {{ op0 }}; transition: opacity 600ms ease">
+<img src="assets/process-2-deposit.svg" alt="Step 2: a thin oxide layer and an amber polysilicon film on top of the silicon" aria-hidden="{{ hid1 }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: {{ op1 }}; transition: opacity 600ms ease">
+<img src="assets/process-3-pattern.svg" alt="Step 3: two white resist lines patterned on the polysilicon" aria-hidden="{{ hid2 }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: {{ op2 }}; transition: opacity 600ms ease">
+<img src="assets/process-4-etch.svg" alt="Step 4: the polysilicon etched into two gate lines under the resist" aria-hidden="{{ hid3 }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: {{ op3 }}; transition: opacity 600ms ease">
+<img src="assets/process-5-dope.svg" alt="Step 5: resist removed and cyan doped regions beside the gates after implant and anneal" aria-hidden="{{ hid4 }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: {{ op4 }}; transition: opacity 600ms ease">
+<img src="assets/process-6-inspect.svg" alt="Step 6: the front corner cut away to show the doped regions and gate in cross-section" aria-hidden="{{ hid5 }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: {{ op5 }}; transition: opacity 600ms ease">
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<p aria-live="polite" style="margin: 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #A7B1C2">Step {{ stepNum }} of 06 · {{ stepName }}</p>
+<button type="button" onClick="{{ toggleAuto }}" style="min-height: 44px; padding: 0 18px; border-radius: 8px; border: 1px solid #3A4763; background: transparent; color: #F4F5F7; font: inherit; font-size: 15px; cursor: pointer">{{ autoLabel }}</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="doping" aria-labelledby="doping-title">
+<div style="max-width: 1200px; margin: 0 auto; padding: clamp(72px, 9vw, 120px) clamp(20px, 5vw, 56px); display: flex; flex-wrap: wrap; align-items: flex-start; gap: 48px 64px">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<p style="margin: 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #F7B54A">Doping</p>
+<h2 id="doping-title" style="margin: 0; font-family: 'Michroma', 'Eurostile', 'Segoe UI', sans-serif; font-weight: 400; font-size: clamp(1.5rem, 2.8vw, 2.4rem); line-height: 1.25; text-wrap: balance">Doping, tracked from implant to anneal.</h2>
+<p style="margin: 0; color: #B4BDCB; text-wrap: pretty">Geometry is only half the model. Voxelith carries dopant concentration through the same process flow, so the structure and its electrical behavior come out of one run.</p>
+<div style="display: flex; flex-direction: column; gap: 18px; margin-top: 6px">
+<div style="display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 0 14px">
+<span aria-hidden="true" style="width: 10px; height: 10px; margin-top: 9px; transform: rotate(45deg); background: #F7B54A"></span>
+<p style="margin: 0; font-size: 16px; color: #A7B1C2"><strong style="color: #F4F5F7; font-weight: 600">Every species on its own.</strong> Phosphorus, boron and arsenic each keep their own field instead of being lumped into one doping number.</p>
+</div>
+<div style="display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 0 14px">
+<span aria-hidden="true" style="width: 10px; height: 10px; margin-top: 9px; transform: rotate(45deg); background: #F7B54A"></span>
+<p style="margin: 0; font-size: 16px; color: #A7B1C2"><strong style="color: #F4F5F7; font-weight: 600">Total versus active.</strong> Chemical concentration and electrically active concentration are kept apart, because only the active part sets how the device behaves.</p>
+</div>
+<div style="display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 0 14px">
+<span aria-hidden="true" style="width: 10px; height: 10px; margin-top: 9px; transform: rotate(45deg); background: #F7B54A"></span>
+<p style="margin: 0; font-size: 16px; color: #A7B1C2"><strong style="color: #F4F5F7; font-weight: 600">Real edges.</strong> Implant and anneal run on the actual geometry, so dopant spreads sideways under mask and gate edges in 2D and 3D.</p>
+</div>
+<div style="display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 0 14px">
+<span aria-hidden="true" style="width: 10px; height: 10px; margin-top: 9px; transform: rotate(45deg); background: #F7B54A"></span>
+<p style="margin: 0; font-size: 16px; color: #A7B1C2"><strong style="color: #F4F5F7; font-weight: 600">A recipe on every result.</strong> Each profile records its geometry, implant and anneal settings, grid resolution and constants such as nᵢ, so any result can be traced and rerun.</p>
+</div>
+</div>
+</div>
+<figure style="flex: 1.25 1 460px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="border: 1px solid #232C40; border-radius: 16px; padding: clamp(16px, 2.6vw, 28px); background: #151A22; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px">
+<p style="margin: 0; font-size: 16px; font-weight: 600">Phosphorus concentration vs. depth</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: #B4BDCB">
+<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 18px; height: 2px; border-radius: 2px; background: #C8741A"></span>As implanted</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 18px; height: 2px; border-radius: 2px; background: #3E8BEA"></span>After anneal</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 18px; height: 0; border-top: 2px dashed #7D889C"></span>Substrate boron</span>
+</div>
+</div>
+<div ref="{{ chartRef }}" style="position: relative">
+<svg role="img" aria-label="{{ chartAria }}" viewBox="0 0 560 330" style="display: block; width: 100%; height: auto; overflow: visible">
+<g stroke="#232C40" stroke-width="1">
+<line x1="64" x2="540" y1="290" y2="290"></line><line x1="64" x2="540" y1="245.7" y2="245.7"></line><line x1="64" x2="540" y1="201.3" y2="201.3"></line><line x1="64" x2="540" y1="157" y2="157"></line><line x1="64" x2="540" y1="112.7" y2="112.7"></line><line x1="64" x2="540" y1="68.3" y2="68.3"></line><line x1="64" x2="540" y1="24" y2="24"></line>
+</g>
+<g fill="#8E99AC" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" text-anchor="end">
+<text x="54" y="294">10¹⁴</text><text x="54" y="249.7">10¹⁵</text><text x="54" y="205.3">10¹⁶</text><text x="54" y="161">10¹⁷</text><text x="54" y="116.7">10¹⁸</text><text x="54" y="72.3">10¹⁹</text><text x="54" y="28">10²⁰</text>
+</g>
+<g fill="#8E99AC" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" text-anchor="middle">
+<text x="64" y="312">0</text><text x="159.2" y="312">0.1</text><text x="254.4" y="312">0.2</text><text x="349.6" y="312">0.3</text><text x="444.8" y="312">0.4</text><text x="540" y="312">0.5 µm</text>
+</g>
+<line x1="64" x2="540" y1="245.7" y2="245.7" stroke="#7D889C" stroke-width="2" stroke-dasharray="6 6" vector-effect="non-scaling-stroke"></line>
+<path data-dc-d="{{ impPath }}" fill="none" stroke="#C8741A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+<path data-dc-d="{{ annPath }}" fill="none" stroke="#3E8BEA" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+<line data-dc-x1="{{ xjX }}" data-dc-x2="{{ xjX }}" y1="245.7" y2="290" stroke="#B4BDCB" stroke-width="1" stroke-dasharray="3 4"></line>
+<circle data-dc-cx="{{ xjX }}" cy="245.7" r="5" fill="#F4F5F7" stroke="#151A22" stroke-width="2"></circle>
+<text data-dc-x="{{ xjLabelX }}" y="236" fill="#E9EEF7" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12">{{ xjLabel }}</text>
+<text x="176" y="62" fill="#E9EEF7" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13">As implanted</text>
+<text x="330" y="116" fill="#E9EEF7" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13">After anneal</text>
+<g data-dc-opacity="{{ hOp }}" style="pointer-events: none">
+<line data-dc-x1="{{ hx }}" data-dc-x2="{{ hx }}" y1="24" y2="290" stroke="#B4BDCB" stroke-width="1"></line>
+<circle data-dc-cx="{{ hx }}" data-dc-cy="{{ hyImp }}" data-dc-r="{{ hrImp }}" fill="#C8741A" stroke="#151A22" stroke-width="2"></circle>
+<circle data-dc-cx="{{ hx }}" data-dc-cy="{{ hyAnn }}" data-dc-r="{{ hrAnn }}" fill="#3E8BEA" stroke="#151A22" stroke-width="2"></circle>
+</g>
+<rect x="64" y="24" width="476" height="266" fill="transparent" onPointerMove="{{ chartMove }}" onPointerLeave="{{ chartLeave }}"></rect>
+</svg>
+<sc-if value="{{ hoverOn }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; top: 14%; {{ tipPos }}; pointer-events: none; min-width: 210px; padding: 10px 12px; border-radius: 8px; border: 1px solid #2E3A55; background: rgba(13, 16, 21, 0.95); font-size: 13px; line-height: 1.5; color: #E9EEF7">
+<div style="font-family: 'IBM Plex Mono', ui-monospace, monospace; color: #A7B1C2">Depth {{ hDepth }}</div>
+<div style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 10px; height: 2px; background: #C8741A"></span>As implanted <strong style="margin-left: auto; font-weight: 500">{{ hImp }}</strong></div>
+<div style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 10px; height: 2px; background: #3E8BEA"></span>After anneal <strong style="margin-left: auto; font-weight: 500">{{ hAnn }}</strong></div>
+</div>
+</sc-if>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px">
+<button type="button" onClick="{{ playAnneal }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #3A4763; background: transparent; color: #F4F5F7; font: inherit; font-size: 15px; cursor: pointer"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="currentColor"></path></svg>Run the anneal</button>
+<label for="anneal-range" style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; color: #A7B1C2">Anneal</label>
+<input id="anneal-range" type="range" min="0" max="100" step="1" value="{{ annealPct }}" onChange="{{ onAnneal }}" aria-valuetext="{{ annealText }}" style="flex: 1 1 160px; min-width: 120px; height: 44px; accent-color: #3E8BEA">
+<span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; color: #E9EEF7; min-width: 15ch">{{ annealText }}</span>
+</div>
+</div>
+<figcaption style="font-size: 14px; line-height: 1.55; color: #8E99AC">Schematic: phosphorus implanted into p-type silicon (1 × 10¹⁵ cm⁻³ boron), then annealed. The dose is conserved, so the peak drops while the profile spreads and the junction moves deeper. Illustrative numbers, not measured data.</figcaption>
+</figure>
+</div>
+</section>
+
+<section id="physics" aria-labelledby="physics-title" style="background: #0E1117; border-top: 1px solid #1E2738; border-bottom: 1px solid #1E2738">
+<div style="max-width: 1200px; margin: 0 auto; padding: clamp(72px, 9vw, 120px) clamp(20px, 5vw, 56px); display: flex; flex-direction: column; gap: 44px">
+<div style="display: flex; flex-direction: column; gap: 18px; max-width: 780px">
+<p style="margin: 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #F7B54A">Device physics</p>
+<h2 id="physics-title" style="margin: 0; font-family: 'Michroma', 'Eurostile', 'Segoe UI', sans-serif; font-weight: 400; font-size: clamp(1.5rem, 2.8vw, 2.4rem); line-height: 1.25; text-wrap: balance">From a doping profile to numbers a lab can measure.</h2>
+<p style="margin: 0; color: #B4BDCB; text-wrap: pretty">A doping change shows up as a contact potential, a depletion width, a threshold voltage, a C–V curve and a drain current. The closed-form equations from Streetman and Banerjee's <em>Solid State Electronic Devices</em> are the exact targets the solvers must hit on simple structures before they are trusted on simulated, graded profiles. Try the p–n junction ones here.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+<div style="flex: 1 1 400px; min-width: 0; border: 1px solid #232C40; border-radius: 16px; padding: clamp(20px, 3vw, 32px); background: #151A22; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px">
+<h3 style="margin: 0; font-size: 19px; font-weight: 600">Abrupt p–n junction in silicon</h3>
+<button type="button" onClick="{{ resetEx }}" style="min-height: 44px; padding: 0 14px; border-radius: 8px; border: 1px solid #3A4763; background: transparent; color: #C9D1DE; font: inherit; font-size: 14px; cursor: pointer">Load Example 5-1</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px"><label for="na-range" style="color: #C9D1DE">Acceptors on the p side, Nₐ</label><span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; color: #F4F5F7; white-space: nowrap">{{ naText }}</span></div>
+<input id="na-range" type="range" min="14" max="19" step="0.01" value="{{ naExp }}" onChange="{{ onNa }}" aria-valuetext="{{ naText }}" style="width: 100%; height: 44px; margin: 0; accent-color: #3E8BEA">
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px"><label for="nd-range" style="color: #C9D1DE">Donors on the n side, N_d</label><span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; color: #F4F5F7; white-space: nowrap">{{ ndText }}</span></div>
+<input id="nd-range" type="range" min="14" max="19" step="0.01" value="{{ ndExp }}" onChange="{{ onNd }}" aria-valuetext="{{ ndText }}" style="width: 100%; height: 44px; margin: 0; accent-color: #F7B54A">
+</div>
+<div role="group" aria-label="Intrinsic carrier density at 300 K" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px">
+<span style="font-size: 15px; color: #C9D1DE; margin-right: 6px">nᵢ at 300 K</span>
+<button type="button" onClick="{{ setBook }}" aria-pressed="{{ isBook }}" style="min-height: 44px; padding: 0 14px; border-radius: 8px; border: 1px solid {{ bookBd }}; background: {{ bookBg }}; color: #F4F5F7; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; cursor: pointer">Book · 1.5 × 10¹⁰</button>
+<button type="button" onClick="{{ setModern }}" aria-pressed="{{ isModern }}" style="min-height: 44px; padding: 0 14px; border-radius: 8px; border: 1px solid {{ modBd }}; background: {{ modBg }}; color: #F4F5F7; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; cursor: pointer">Modern · 9.65 × 10⁹</button>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.55; color: #8E99AC">kT/q = 0.0259 V, ε = 11.8 ε₀. Full depletion, no bias, non-degenerate doping. Changing nᵢ moves V₀ by about 0.02 V, which is why a run records the value it used.</p>
+</div>
+<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div aria-live="polite" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr)); gap: 12px">
+<div style="border: 1px solid #232C40; border-radius: 12px; padding: 18px; background: #151A22"><p style="margin: 0; font-size: 14px; color: #A7B1C2">Contact potential V₀</p><p style="margin: 6px 0 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 28px; line-height: 1.2; color: #F4F5F7">{{ v0Text }}</p></div>
+<div style="border: 1px solid #232C40; border-radius: 12px; padding: 18px; background: #151A22"><p style="margin: 0; font-size: 14px; color: #A7B1C2">Depletion width W</p><p style="margin: 6px 0 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 28px; line-height: 1.2; color: #F4F5F7">{{ wText }}</p></div>
+<div style="border: 1px solid #232C40; border-radius: 12px; padding: 18px; background: #151A22"><p style="margin: 0; font-size: 14px; color: #A7B1C2">Reach into the n side, x_n0</p><p style="margin: 6px 0 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 22px; line-height: 1.3; color: #F4F5F7">{{ xnText }}</p></div>
+<div style="border: 1px solid #232C40; border-radius: 12px; padding: 18px; background: #151A22"><p style="margin: 0; font-size: 14px; color: #A7B1C2">Reach into the p side, x_p0</p><p style="margin: 6px 0 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 22px; line-height: 1.3; color: #F4F5F7">{{ xpText }}</p></div>
+</div>
+<div style="border: 1px solid #232C40; border-radius: 12px; padding: 18px; background: #151A22; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #A7B1C2"><span>p side</span><span>Depletion region</span><span>n side</span></div>
+<div aria-hidden="true" style="display: flex; gap: 2px; height: 18px">
+<div style="width: {{ pW }}%; min-width: 3px; border-radius: 4px 0 0 4px; background: #3E8BEA; transition: width 150ms ease"></div>
+<div style="flex: 1; border-radius: 0 4px 4px 0; background: #C8741A"></div>
+</div>
+<p style="margin: 0; font-size: 15px; color: #C9D1DE">{{ splitText }}</p>
+</div>
+</div>
+</div>
+<div style="overflow-x: auto; border: 1px solid #232C40; border-radius: 16px; background: #151A22">
+<table style="width: 100%; min-width: 680px; border-collapse: collapse; font-size: 15px; line-height: 1.5">
+<caption style="caption-side: top; text-align: left; padding: 18px 20px 6px; font-size: 16px; font-weight: 600; color: #F4F5F7">What each electrical output says about doping</caption>
+<thead>
+<tr style="text-align: left; color: #A7B1C2; font-size: 13px; font-family: 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: 0.06em; text-transform: uppercase">
+<th scope="col" style="padding: 12px 20px; border-bottom: 1px solid #232C40; font-weight: 500">Output</th>
+<th scope="col" style="padding: 12px 20px; border-bottom: 1px solid #232C40; font-weight: 500">How doping enters</th>
+<th scope="col" style="padding: 12px 20px; border-bottom: 1px solid #232C40; font-weight: 500">What it tells you</th>
+</tr>
+</thead>
+<tbody style="color: #C9D1DE">
+<tr><th scope="row" style="padding: 14px 20px; border-bottom: 1px solid #1E2738; text-align: left; font-weight: 600; color: #F4F5F7">Contact potential V₀</th><td style="padding: 14px 20px; border-bottom: 1px solid #1E2738">Logarithmically: ten times more doping on one side adds only about 60 mV</td><td style="padding: 14px 20px; border-bottom: 1px solid #1E2738">A sanity check on a simulated junction</td></tr>
+<tr><th scope="row" style="padding: 14px 20px; border-bottom: 1px solid #1E2738; text-align: left; font-weight: 600; color: #F4F5F7">Depletion width W</th><td style="padding: 14px 20px; border-bottom: 1px solid #1E2738">Through √(1/Nₐ + 1/N_d), so the lightly doped side sets it</td><td style="padding: 14px 20px; border-bottom: 1px solid #1E2738">Where the junction and its depletion region sit after anneal</td></tr>
+<tr><th scope="row" style="padding: 14px 20px; border-bottom: 1px solid #1E2738; text-align: left; font-weight: 600; color: #F4F5F7">Threshold voltage V_T</th><td style="padding: 14px 20px; border-bottom: 1px solid #1E2738">Through 2φ_F and the depletion charge, plus Φ_ms, which also depends on substrate doping</td><td style="padding: 14px 20px; border-bottom: 1px solid #1E2738">The headline result of a channel doping change</td></tr>
+<tr><th scope="row" style="padding: 14px 20px; border-bottom: 1px solid #1E2738; text-align: left; font-weight: 600; color: #F4F5F7">C–V curve</th><td style="padding: 14px 20px; border-bottom: 1px solid #1E2738">Minimum capacitance through the maximum depletion width; flat-band capacitance through the Debye length</td><td style="padding: 14px 20px; border-bottom: 1px solid #1E2738">Substrate doping, oxide thickness, flat-band voltage and interface traps from one sweep</td></tr>
+<tr><th scope="row" style="padding: 14px 20px; text-align: left; font-weight: 600; color: #F4F5F7">Drain current I_D</th><td style="padding: 14px 20px">Through V_T</td><td style="padding: 14px 20px">How a doping change reaches circuit-level current</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="capabilities" aria-labelledby="cap-title">
+<div style="max-width: 1200px; margin: 0 auto; padding: clamp(72px, 9vw, 120px) clamp(20px, 5vw, 56px); display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 18px; max-width: 760px">
+<p style="margin: 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #F7B54A">What you get</p>
+<h2 id="cap-title" style="margin: 0; font-family: 'Michroma', 'Eurostile', 'Segoe UI', sans-serif; font-weight: 400; font-size: clamp(1.5rem, 2.8vw, 2.4rem); line-height: 1.25; text-wrap: balance">Find the problem in the model, not in the wafer.</h2>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 40px 56px; border: 1px solid #232C40; border-radius: 16px; padding: clamp(20px, 3.5vw, 48px); background: #151A22">
+<div style="flex: 1 1 340px; min-width: 0; max-width: 520px; margin: 0 auto; width: 100%">
+<div style="position: relative; border: 1px solid #232C40; border-radius: 12px; overflow: hidden; background: #0E1117">
+<video src="assets/voxelith-void-detect.mp4" poster="assets/defect-poster.jpg" ref="{{ voidRef }}" preload="auto" aria-label="Animation: metal is deposited into a narrow and a wide trench; the narrow trench closes at the top and traps a void, which a scan finds and outlines" style="display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; background: #0E1117"></video>
+<button type="button" onClick="{{ toggleVoid }}" aria-label="{{ voidAria }}" style="position: absolute; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 8px; border: 1px solid #2E3A55; background: rgba(13, 16, 21, 0.85); color: #E9EEF7; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer">
+<sc-if value="{{ voidPaused }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="currentColor"></path></svg></sc-if>
+<sc-if value="{{ voidPlaying }}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.5h3v11H3zM8 1.5h3v11H8z" fill="currentColor"></path></svg></sc-if>
+<span>{{ voidLabel }}</span>
+</button>
+</div>
+</div>
+<div style="flex: 1.2 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<h3 style="margin: 0; font-size: clamp(1.4rem, 2.2vw, 1.85rem); line-height: 1.3; font-weight: 600">Spot defects before they are etched into silicon.</h3>
+<p style="margin: 0; color: #B4BDCB; text-wrap: pretty">A trench that is too narrow closes at the top during the metal fill and traps a void. From above, the wafer looks perfect. In the voxel model the void is plain to see, right next to a wider trench that filled cleanly.</p>
+<p style="margin: 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.08em; color: #8E99AC">Metal fill in two trenches · void outlined in cyan</p>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 14px; border: 1px solid #232C40; border-radius: 16px; padding: 28px; background: #151A22">
+<span style="display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; border: 1px solid #2E3A55; color: #F7B54A">
+<svg aria-hidden="true" width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M16 3 28 10v12l-12 7-12-7V10z"></path><path d="M4 10l12 7 12-7M16 17v12"></path><path d="M10 6.5v19M22 6.5v19" stroke="#5EF2FF" stroke-dasharray="2 2.6"></path></svg>
+</span>
+<h3 style="margin: 0; font-size: 19px; line-height: 1.35; font-weight: 600">Cut it open anywhere</h3>
+<p style="margin: 0; font-size: 16px; color: #A7B1C2; text-wrap: pretty">Save 2D sections of the 3D model on any plane and set them beside measured cross-sections from the same spot on a real wafer.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px; border: 1px solid #232C40; border-radius: 16px; padding: 28px; background: #151A22">
+<span style="display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; border: 1px solid #2E3A55; color: #F7B54A">
+<svg aria-hidden="true" width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M26 12A10.5 10.5 0 0 0 7.6 8.6"></path><path d="M7 3.5v5.6h5.6"></path><path d="M6 20a10.5 10.5 0 0 0 18.4 3.4"></path><path d="M25 28.5v-5.6h-5.6"></path></svg>
+</span>
+<h3 style="margin: 0; font-size: 19px; line-height: 1.35; font-weight: 600">Change a step, rebuild, compare</h3>
+<p style="margin: 0; font-size: 16px; color: #A7B1C2; text-wrap: pretty">Keep the recipe and swap the layout, or keep the layout and change a step, then rebuild to see what moves before you commit wafers to it.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px; border: 1px solid #232C40; border-radius: 16px; padding: 28px; background: #151A22">
+<span style="display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; border: 1px solid #2E3A55; color: #F7B54A">
+<svg aria-hidden="true" width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 27h26"></path><path d="M5 27V15h5v12"></path><path d="M10 15h18v4H10"></path><path d="M13 23h15" stroke="#5EF2FF" stroke-dasharray="2 2.6"></path></svg>
+</span>
+<h3 style="margin: 0; font-size: 19px; line-height: 1.35; font-weight: 600">MEMS, too</h3>
+<p style="margin: 0; font-size: 16px; color: #A7B1C2; text-wrap: pretty">Cavities, membranes and released beams come out of the same process steps, so you can check a MEMS device the same way you check a transistor.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="labs" aria-labelledby="labs-title" style="background: #0E1117; border-top: 1px solid #1E2738">
+<div style="max-width: 1200px; margin: 0 auto; padding: clamp(72px, 9vw, 120px) clamp(20px, 5vw, 56px); display: flex; flex-direction: column; gap: 44px">
+<div style="display: flex; flex-direction: column; gap: 18px; max-width: 780px">
+<p style="margin: 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #F7B54A">For labs</p>
+<h2 id="labs-title" style="margin: 0; font-family: 'Michroma', 'Eurostile', 'Segoe UI', sans-serif; font-weight: 400; font-size: clamp(1.5rem, 2.8vw, 2.4rem); line-height: 1.25; text-wrap: balance">Made for small fabs and the people learning in them.</h2>
+<p style="margin: 0; color: #B4BDCB; text-wrap: pretty">Hands-on process work needs a cleanroom, tools and materials that many programs don't have. In the labs that do have them, cleanroom time is the scarcest thing of all.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 16px; border: 1px solid #232C40; border-radius: 16px; padding: clamp(24px, 3vw, 36px); background: #151A22">
+<img src="assets/voxelith-c3-mark.svg" alt="" style="width: 56px; height: auto; display: block">
+<h3 style="margin: 0; font-size: 22px; line-height: 1.3; font-weight: 600">A digital twin of your lab</h3>
+<p style="margin: 0; font-size: 16px; color: #A7B1C2; text-wrap: pretty">Voxelith comes set up with your lab's own tools and recipes and is calibrated against your measured data. Students and engineers try a process here first, then spend cleanroom time on the run that matters.</p>
+<p style="margin: auto 0 0; padding-top: 14px; border-top: 1px solid #232C40; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.06em; color: #C9D1DE">Your tools · your recipes · your measurements</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px; border: 1px solid #232C40; border-radius: 16px; padding: clamp(24px, 3vw, 36px); background: #151A22">
+<span style="display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 12px; border: 1px solid #2E3A55; color: #F7B54A">
+<svg aria-hidden="true" width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9l13-6 13 6-13 6z"></path><path d="M8 11.5v7c2.5 2.5 13.5 2.5 16 0v-7"></path><path d="M29 9v8"></path></svg>
+</span>
+<h3 style="margin: 0; font-size: 22px; line-height: 1.3; font-weight: 600">Course kits</h3>
+<p style="margin: 0; font-size: 16px; color: #A7B1C2; text-wrap: pretty">Ready-made lab exercises for shallow trench isolation, the transistor front end, and implant and anneal, with auto-graded assignments. Runs in the browser, licensed per course or per site.</p>
+<p style="margin: auto 0 0; padding-top: 14px; border-top: 1px solid #232C40; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.06em; color: #C9D1DE">STI · transistor front end · implant + anneal</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="pilot" aria-labelledby="pilot-title" style="background-color: #12161C; background-image: repeating-linear-gradient(30deg, rgba(124, 200, 255, 0.04) 0 1px, transparent 1px 44px), repeating-linear-gradient(150deg, rgba(124, 200, 255, 0.04) 0 1px, transparent 1px 44px); border-top: 1px solid #1E2738">
+<div style="max-width: 1200px; margin: 0 auto; padding: clamp(72px, 9vw, 120px) clamp(20px, 5vw, 56px); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px">
+<p style="margin: 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #F7B54A">Pilot program</p>
+<h2 id="pilot-title" style="margin: 0; font-family: 'Michroma', 'Eurostile', 'Segoe UI', sans-serif; font-weight: 400; font-size: clamp(1.6rem, 3.2vw, 2.6rem); line-height: 1.2; text-wrap: balance">Calibrate it against your cleanroom.</h2>
+<p style="margin: 0; max-width: 36em; color: #B4BDCB; text-wrap: pretty">We're starting with a small group of pilot labs. Share measured doping profiles (SIMS) and sheet resistance from your own runs, and we calibrate the implant and anneal models against them, so the twin matches your tools before anyone relies on it.</p>
+<a href="mailto:voxelith.support@gmail.com?subject=Voxelith%20pilot%20lab" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 32px; border-radius: 8px; background: #F7B54A; color: #12161C; font-weight: 600; font-size: 18px; text-decoration: none">Become a pilot lab</a>
+<p style="margin: 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.08em; color: #8E99AC"><a href="mailto:voxelith.support@gmail.com?subject=Voxelith%20pilot%20lab" style="color: inherit">voxelith.support@gmail.com</a> · pilot terms on request</p>
+<div style="margin-top: 36px; width: 100%; max-width: 760px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px 24px; padding: 22px 24px; border: 1px solid #232C40; border-radius: 16px; background: #151A22; text-align: left">
+<img src="assets/voxelith-c3-icon.svg" alt="Voxelith app icon" style="display: block; width: 72px; height: 72px; margin: -6px">
+<div style="flex: 1 1 260px; min-width: 0">
+<p style="margin: 0; font-weight: 600">Voxelith for Mac</p>
+<p style="margin: 2px 0 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.06em; color: #8E99AC">Version 0.7 · macOS 11 or later · Apple silicon and Intel · Mac App Store (in review)</p>
+</div>
+<a href="https://apps.apple.com/app/id6849303964" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 8px; border: 1px solid #3A4763; color: #F4F5F7; font-weight: 500; text-decoration: none">Mac App Store</a>
+</div>
+</div>
+</section>
+
+<footer style="border-top: 1px solid #1E2738">
+<div style="max-width: 1200px; margin: 0 auto; padding: 40px clamp(20px, 5vw, 56px) 48px; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 28px 48px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 420px">
+<img src="assets/voxelith-c3-lockup-reversed.svg" alt="Voxelith" style="height: 30px; width: auto; display: block; align-self: flex-start">
+<p style="margin: 0; font-size: 15px; color: #A7B1C2">Process simulation for semiconductor and MEMS devices. Previously released as VFab Studio.</p>
+</div>
+<nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 15px">
+<a href="#process" style="color: #C9D1DE; text-decoration: none">Process</a>
+<a href="#doping" style="color: #C9D1DE; text-decoration: none">Doping</a>
+<a href="#physics" style="color: #C9D1DE; text-decoration: none">Physics</a>
+<a href="#labs" style="color: #C9D1DE; text-decoration: none">For labs</a>
+<a href="#pilot" style="color: #C9D1DE; text-decoration: none">Pilot program</a>
+<a href="support.html" style="color: #C9D1DE; text-decoration: none">Support</a>
+<a href="privacy.html" style="color: #C9D1DE; text-decoration: none">Privacy</a>
+</nav>
+<p style="margin: 0; flex-basis: 100%; font-size: 14px; color: #7D889C">© 2026 Voxelith</p>
+</div>
+</footer>
+
+</div>
+</x-dc>
+</div>
+<script src="dc-mini.js"></script>
+<script>
+class Component extends DCLogic {
+  componentDidMount() { this.startTimer(); }
+  componentDidUpdate(prev) { if (prev.seconds !== this.props.seconds) this.startTimer(); }
+  componentWillUnmount() {
+    clearInterval(this.timer); clearInterval(this._annTimer);
+    if (this._io) this._io.disconnect();
+  }
+  reduced() {
+    try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
+  }
+  startTimer() {
+    clearInterval(this.timer);
+    var ms = Math.max(2, Number(this.props.seconds ?? 3.5)) * 1000;
+    this.timer = setInterval(() => {
+      var st = this.state || {};
+      var auto = st.auto ?? (this.props.autoplay ?? true);
+      if (!auto) return;
+      this.setState({ step: ((st.step || 0) + 1) % 6 });
+    }, ms);
+  }
+  videoRef(key) {
+    this._refs = this._refs || {};
+    if (!this._refs[key]) {
+      this._refs[key] = (el) => {
+        this._vids = this._vids || {};
+        this._vids[key] = el;
+        if (!el) return;
+        el.muted = true; el.defaultMuted = true; el.loop = true; el.playsInline = true;
+        el.setAttribute('playsinline', ''); el.setAttribute('muted', '');
+        if (this.reduced()) { this.setState({ ['paused_' + key]: true }); return; }
+        var p = el.play();
+        if (p && p.catch) p.catch(() => this.setState({ ['paused_' + key]: true }));
+      };
+    }
+    return this._refs[key];
+  }
+  toggleVideo(key) {
+    var el = this._vids && this._vids[key];
+    if (!el) return;
+    if (el.paused) {
+      var p = el.play(); if (p && p.catch) p.catch(function () {});
+      this.setState({ ['paused_' + key]: false });
+    } else {
+      el.pause(); this.setState({ ['paused_' + key]: true });
+    }
+  }
+  playAnneal() {
+    clearInterval(this._annTimer);
+    var t0 = Date.now(), dur = 2600;
+    this.setState({ anneal: 0 });
+    this._annTimer = setInterval(() => {
+      var p = Math.min(1, (Date.now() - t0) / dur);
+      this.setState({ anneal: 1 - Math.pow(1 - p, 3) });
+      if (p >= 1) clearInterval(this._annTimer);
+    }, 33);
+  }
+  chartRefFn() {
+    if (!this._chartRef) {
+      this._chartRef = (el) => {
+        if (!el || this._io || typeof IntersectionObserver === 'undefined') return;
+        this._io = new IntersectionObserver((ents) => {
+          if (ents.some(function (e) { return e.isIntersecting; })) {
+            this._io.disconnect();
+            if (!this.reduced()) this.playAnneal();
+          }
+        }, { threshold: 0.35 });
+        this._io.observe(el);
+      };
+    }
+    return this._chartRef;
+  }
+  renderVals() {
+    const SUP = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+    function sup(n) { return String(n).split('').map(function (c) { return SUP[c] || c; }).join(''); }
+    function sci(c, digits) {
+      if (!(c > 0)) return '0';
+      var e = Math.floor(Math.log10(c));
+      var m = c / Math.pow(10, e);
+      if (Number(m.toFixed(digits)) >= 10) { m = m / 10; e += 1; }
+      return m.toFixed(digits) + ' × 10' + sup(e);
+    }
+    var CH = { X0: 64, X1: 540, Y0: 24, Y1: 290, L0: 14, L1: 20, RP: 0.10, DRP: 0.035, PEAK: 1e19, NA: 1e15, SMAX: 0.06 };
+    function cpx(d) { return CH.X0 + d / 0.5 * (CH.X1 - CH.X0); }
+    function cpy(c) {
+      var l = Math.log10(Math.max(c, 1e-30));
+      l = Math.max(CH.L0, Math.min(CH.L1, l));
+      return CH.Y1 - (l - CH.L0) / (CH.L1 - CH.L0) * (CH.Y1 - CH.Y0);
+    }
+    function profiles(a) {
+      var s2 = CH.SMAX * a, sig = Math.sqrt(CH.DRP * CH.DRP + s2 * s2), pa = CH.PEAK * CH.DRP / sig;
+      return {
+        imp: function (x) { return CH.PEAK * Math.exp(-Math.pow(x - CH.RP, 2) / (2 * CH.DRP * CH.DRP)); },
+        ann: function (x) { return pa * (Math.exp(-Math.pow(x - CH.RP, 2) / (2 * sig * sig)) + Math.exp(-Math.pow(x + CH.RP, 2) / (2 * sig * sig))); },
+        s2: s2
+      };
+    }
+    function curve(f) {
+      var d = '';
+      for (var i = 0; i <= 100; i++) {
+        var x = i * 0.005, c = f(x);
+        d += (i ? ' L' : 'M') + cpx(x).toFixed(1) + ' ' + cpy(c).toFixed(1);
+        if (x > CH.RP && c < Math.pow(10, CH.L0)) break;
+      }
+      return d;
+    }
+    function junction(f) {
+      var lo = CH.RP, hi = 0.5;
+      if (f(hi) > CH.NA) return hi;
+      for (var k = 0; k < 50; k++) { var m = (lo + hi) / 2; if (f(m) > CH.NA) lo = m; else hi = m; }
+      return lo;
+    }
+    var st = this.state || {};
+    // process stepper
+    var step = st.step || 0;
+    var auto = st.auto ?? (this.props.autoplay ?? true);
+    var names = ['Substrate', 'Deposit', 'Pattern', 'Etch', 'Implant + anneal', 'Inspect'];
+    var v = {
+      stepNum: '0' + (step + 1), stepName: names[step], autoLabel: auto ? 'Pause' : 'Play',
+      toggleAuto: () => this.setState({ auto: !auto })
+    };
+    for (var i = 0; i < 6; i++) {
+      var on = i === step;
+      v['op' + i] = on ? 1 : 0; v['hid' + i] = !on; v['pr' + i] = on;
+      v['bg' + i] = on ? '#1A2130' : 'transparent';
+      v['bd' + i] = on ? '#F7B54A' : '#232C40';
+      v['pick' + i] = ((k) => () => this.setState({ step: k, auto: false }))(i);
+    }
+    // videos
+    ['hero', 'void'].forEach((k) => {
+      var paused = !!st['paused_' + k];
+      v[k + 'Ref'] = this.videoRef(k);
+      v[k + 'Paused'] = paused; v[k + 'Playing'] = !paused;
+      v[k + 'Label'] = paused ? 'Play' : 'Pause';
+      v[k + 'Aria'] = paused ? 'Play animation' : 'Pause animation';
+      v['toggle' + (k === 'hero' ? 'Hero' : 'Void')] = () => this.toggleVideo(k);
+    });
+    // anneal chart
+    var a = st.anneal ?? 1;
+    var pr = profiles(a);
+    var xj = junction(pr.ann);
+    v.chartRef = this.chartRefFn();
+    v.impPath = curve(pr.imp);
+    v.annPath = curve(pr.ann);
+    v.xjX = cpx(xj).toFixed(1);
+    v.xjLabelX = (cpx(xj) + (cpx(xj) > 430 ? -92 : 8)).toFixed(1);
+    v.xjLabel = 'x_j ' + xj.toFixed(2) + ' µm';
+    v.annealPct = Math.round(a * 100);
+    v.annealText = '√(2Dt) ' + pr.s2.toFixed(3) + ' µm';
+    v.onAnneal = (e) => { clearInterval(this._annTimer); this.setState({ anneal: Number(e.target.value) / 100 }); };
+    v.playAnneal = () => this.playAnneal();
+    v.chartAria = 'Schematic chart of phosphorus concentration against depth. As implanted, the profile peaks at 1 × 10¹⁹ per cubic centimetre at 0.1 µm. After the anneal shown, the peak is ' + sci(pr.ann(CH.RP), 1) + ' and the junction with the 1 × 10¹⁵ boron background sits at ' + xj.toFixed(2) + ' µm.';
+    var hx = st.hx;
+    v.hoverOn = hx != null;
+    v.hOp = hx != null ? 1 : 0; v.hx = '64'; v.hyImp = '290'; v.hyAnn = '290'; v.hrImp = 0; v.hrAnn = 0; v.tipPos = 'left: 0';
+    if (hx != null) {
+      var d = (hx - CH.X0) / (CH.X1 - CH.X0) * 0.5;
+      var ci = pr.imp(d), ca = pr.ann(d), floor = Math.pow(10, CH.L0);
+      v.hx = hx.toFixed(1);
+      v.hyImp = cpy(ci).toFixed(1); v.hrImp = ci >= floor ? 5 : 0;
+      v.hyAnn = cpy(ca).toFixed(1); v.hrAnn = ca >= floor ? 5 : 0;
+      v.hDepth = d.toFixed(3) + ' µm';
+      v.hImp = ci >= floor ? sci(ci, 1) : '< 10¹⁴';
+      v.hAnn = ca >= floor ? sci(ca, 1) : '< 10¹⁴';
+      var pct = hx / 560 * 100;
+      v.tipPos = pct > 58 ? 'left: ' + pct.toFixed(1) + '%; transform: translateX(calc(-100% - 14px))' : 'left: ' + pct.toFixed(1) + '%; transform: translateX(14px)';
+    }
+    v.chartMove = (e) => {
+      var svg = e.currentTarget.ownerSVGElement;
+      if (!svg) return;
+      var r = svg.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width * 560;
+      this.setState({ hx: Math.max(CH.X0, Math.min(CH.X1, x)) });
+    };
+    v.chartLeave = () => this.setState({ hx: null });
+    // p-n junction calculator
+    var naExp = st.naExp ?? 18, ndExp = st.ndExp ?? Math.log10(5e15);
+    var Na = Math.pow(10, naExp), Nd = Math.pow(10, ndExp);
+    var book = (st.ni ?? 'book') === 'book';
+    var ni = book ? 1.5e10 : 9.65e9;
+    var V0 = 0.0259 * Math.log(Na * Nd / (ni * ni));
+    var Wum = Math.sqrt(2 * 1.044e-12 * V0 / 1.6e-19 * (1 / Na + 1 / Nd)) * 1e4;
+    var xn = Wum * Na / (Na + Nd), xp = Wum * Nd / (Na + Nd);
+    var pShare = xp / Wum * 100, nShare = 100 - pShare;
+    v.naExp = naExp; v.ndExp = ndExp;
+    v.naText = sci(Na, 1) + ' cm⁻³'; v.ndText = sci(Nd, 1) + ' cm⁻³';
+    v.onNa = (e) => this.setState({ naExp: Number(e.target.value) });
+    v.onNd = (e) => this.setState({ ndExp: Number(e.target.value) });
+    v.isBook = book; v.isModern = !book;
+    v.bookBd = book ? '#F7B54A' : '#3A4763'; v.bookBg = book ? '#1A2130' : 'transparent';
+    v.modBd = book ? '#3A4763' : '#F7B54A'; v.modBg = book ? 'transparent' : '#1A2130';
+    v.setBook = () => this.setState({ ni: 'book' });
+    v.setModern = () => this.setState({ ni: 'modern' });
+    v.resetEx = () => this.setState({ naExp: 18, ndExp: Math.log10(5e15), ni: 'book' });
+    v.v0Text = V0.toFixed(3) + ' V';
+    v.wText = Wum.toPrecision(3) + ' µm';
+    v.xnText = xn.toPrecision(3) + ' µm';
+    v.xpText = xp.toPrecision(3) + ' µm';
+    v.pW = Math.max(pShare, 0.6).toFixed(2);
+    if (pShare > 40 && pShare < 60) v.splitText = 'The depletion region splits roughly evenly between the two sides.';
+    else {
+      var side = nShare > pShare ? 'n' : 'p';
+      var share = Math.max(nShare, pShare);
+      v.splitText = (share >= 99 ? share.toFixed(1) : Math.round(share)) + '% of the depletion width sits on the ' + side + ' side, the more lightly doped one.';
+    }
+    return v;
+  }
+}
+dcStart(Component, document.getElementById('app'), { autoplay: true, seconds: 3.5 });
+</script>
+</body>
+</html>
